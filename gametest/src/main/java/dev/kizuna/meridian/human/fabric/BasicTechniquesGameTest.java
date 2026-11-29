@@ -39,15 +39,15 @@ public final class BasicTechniquesGameTest {
     private static final String PREFIX = "meridian_basic_techniques:";
     private static final long MILLIS_PER_TICK = 50;
     private static final int TICKS_PER_SECOND = 20;
-    private static final int CHARGE_TEST_TICKS = 300;
+    private static final int CHARGE_TEST_TICKS = 330;
     private static final int BREATH_TEST_TICKS = 140;
     private static final int TECHNIQUE_COUNT = 3;
     private static final int INNATE_COUNT = 1;
     private static final int PREPARE_TICKS = 25;
     private static final int PEAK_TICKS = 65;
-    private static final int DECLINE_TICKS = 107;
-    private static final int COLLAPSE_TICKS = 160;
-    private static final int EXPIRE_TICKS = 237;
+    private static final int DECLINE_TICKS = 137;
+    private static final int COLLAPSE_TICKS = 190;
+    private static final int EXPIRE_TICKS = 267;
     private static final int STEP_TICKS = 7;
     private static final int BREATH_TICKS = 70;
     private static final int RECOVERY_TICKS = 20;
@@ -66,7 +66,8 @@ public final class BasicTechniquesGameTest {
     private static final double GAS_FILL_RATIO = 0.5;
     private static final double QI_EPSILON = 0.000001;
     private static final double BREATH_QI_COST = 10;
-    private static final double BUFF_QI_COST = 15;
+    private static final double LIGHT_STEP_QI_COST = 15;
+    private static final double CHARGE_QI_COST = 8;
 
     @GameTest(maxTicks = DEFAULT_TIMEOUT)
     public void discoversCatalogAndLearnsEachIndependentVolume(GameTestHelper context) {
@@ -96,7 +97,8 @@ public final class BasicTechniquesGameTest {
     @GameTest(maxTicks = DEFAULT_TIMEOUT)
     public void allTechniquesStartAndPayWithOnlyTrueQi(GameTestHelper context) {
         // 内腔只留真炁，三式均须经正式玩家宿主起手，并只扣声明的整式费用。
-        var costs = Map.of("breath", BREATH_QI_COST, "light_step", BUFF_QI_COST, "charge", BUFF_QI_COST);
+        var costs = Map.of("breath", BREATH_QI_COST, "light_step", LIGHT_STEP_QI_COST,
+                "charge", CHARGE_QI_COST);
         for (var entry : costs.entrySet()) {
             String path = entry.getKey();
             double expectedCost = entry.getValue();

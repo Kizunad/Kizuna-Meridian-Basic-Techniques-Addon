@@ -15,7 +15,7 @@ JUnit 位于 `verification/src/test/java`：正式纯数据包、目录校验、
 GameTest 位于 `gametest/src/main/java`：真实清单发现与按卷学习、正式 Human 身体的蓄力曲线及同剑实伤、
 轻身状态、按键跃步与真实碰撞落地、调息对普通做功产生的双臂与双腿疲劳的恢复。
 `allTechniquesStartAndPayWithOnlyTrueQi` 通过管理员库存入口让内腔只含真炁，
-验证三式均能起手，分别扣除总额 10、15、15 元，剩余真炁的相态与实际密度保持不变。
+验证三式均能起手，分别扣除总额 10、15、8 元，剩余真炁的相态与实际密度保持不变。
 
 `PlayerAssemblyGameTest` 使用 Framework 统一完整装配，额外覆盖：
 

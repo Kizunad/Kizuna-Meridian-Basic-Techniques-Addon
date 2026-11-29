@@ -37,11 +37,11 @@ public final class PlayerAssemblyGameTest {
     private static final int STACK_SIZE = 2;
     private static final long MILLIS_PER_TICK = 50;
     private static final int PREPARE_TICKS = 25;
-    private static final int CHARGE_LIMIT = 300;
+    private static final int CHARGE_LIMIT = 330;
     private static final int PEAK_TICKS = 65;
-    private static final int DECLINE_TICKS = 107;
-    private static final int COLLAPSE_TICKS = 160;
-    private static final int EXPIRE_TICKS = 237;
+    private static final int DECLINE_TICKS = 137;
+    private static final int COLLAPSE_TICKS = 190;
+    private static final int EXPIRE_TICKS = 267;
     private static final int STEP_TICKS = 12;
     private static final int STEP_HEIGHT = 4;
     private static final int STEP_LANE_SPACING = 2;

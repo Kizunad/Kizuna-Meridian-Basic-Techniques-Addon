@@ -47,7 +47,9 @@ GameTest 位于 `gametest/src/main/java`：真实清单发现与按卷学习、�
 正式基础功法 JAR 与测试入口分开加载，清单来源断言为 `meridian_basic_techniques`，不复制一份测试目录。
 `KnockMultihitGameTest` 覆盖玩家主副手、类人出手、9/16/25 tick 三次真实受伤与闪红、
 实际伤害聊天包、逐击溢出蔓延、一次耐久以及首击后目标离开导致后两击落空。
-五个叩门用例同时核对声音：`BasicTestPlayer` 记下发给玩家的每个声音包，按 Door-Breaker 目录逐条比对
+三击原始总剂量是 1.5 × 这次起手锁定的练招倍率（读 `ActiveCast.practice.power_multiplier`，不抄等级表）：
+玩家新学和退回一级的卫道士倍率正好是 1，合计正好 1.5 倍；真炁卫道士按档位起练，倍率须高于一级。
+六个叩门用例同时核对声音：`BasicTestPlayer` 记下发给玩家的每个声音包，按 Door-Breaker 目录逐条比对
 ID、时刻（±1 tick）、位置、类别（玩家出手 `PLAYERS`、卫道士出手 `HOSTILE`）、音量与音调抖动区间；施放者声音在出手者处，目标声音只对应实际命中记录，
 目标离开后落空的两击没有命中声，每条恰好听到一次。
 `staggerInCleaveWarmupSilencesTheRemainingSounds` 在破门起手中途僵直，此前的起手声照常响，之后的劈砍、命中与收势声都不再下发；
@@ -133,7 +135,7 @@ GameTest 只做 26.2 改名与接口替换，断言不变：
 
 - 改用 Fabric `@GameTest`；未单独写时限的用例显式保留 1.20.1 默认的 100 tick（`BasicGameTestTicks`），
   26.2 默认只有 20 tick。
-- `batch` 改为测试环境：叩门五例、破门僵直声音一例、类人大脑三例各引用一个空环境；
+- `batch` 改为测试环境：叩门六例、破门僵直声音一例、类人大脑三例各引用一个空环境；
   卫道士两例的批次前后钩子改为自定义环境类型 `meridian_basic_techniques_test:door_breaker_only`
   （`BasicTestEnvironments`），批次前只发破门卷、批次后换回启动配置，两例仍各占一个批次。
   测试环境注册表按对象身份拒收重复值，所以该类型是记录，每份环境数据解出一个新实例，不用枚举单例。

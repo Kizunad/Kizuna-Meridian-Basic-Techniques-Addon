@@ -1,6 +1,7 @@
 package dev.kizuna.meridian.human.fabric;
 
 import dev.kizuna.meridian.humanoid.fabric.HumanoidHealthHost;
+import dev.kizuna.meridian.protocol.BodyProtobuf;
 import dev.kizuna.meridian.protocol.HealthHostProtobuf;
 import dev.kizuna.meridian.protocol.pb.BodyMessages.BodySnapshot;
 import dev.kizuna.meridian.protocol.pb.BodyMessages.HealthTarget;
@@ -17,6 +18,7 @@ import dev.kizuna.meridian.technique.protocol.pb.TechniqueMessages.TechniqueEffe
 import dev.kizuna.meridian.technique.protocol.pb.TechniqueMessages.TechniqueFailure;
 import dev.kizuna.meridian.technique.protocol.pb.TechniqueMessages.TechniqueReference;
 import dev.kizuna.meridian.technique.server.TechniqueSoundCues;
+import dev.kizuna.meridian.technique.server.TechniqueState;
 import dev.kizuna.meridian.vanilla.DamagePreferences;
 import dev.kizuna.meridian.vanilla.fabric.VanillaDamageFabric;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -65,7 +67,9 @@ public final class KnockMultihitGameTest {
     private static final double LEAVE_DISTANCE = 8;
     private static final double IRON_AXE_DAMAGE = 9;
     private static final double TOTAL_MULTIPLIER = 1.5;
+    /** 一级出手的三击原始总剂量；练过的式再乘起手锁定的等级倍率。 */
     private static final double RAW_TOTAL = IRON_AXE_DAMAGE * TOTAL_MULTIPLIER;
+    private static final int FIRST_LEVEL = 1;
     private static final double EPSILON = 0.0001;
     private static final long MILLIS_PER_TICK = 50;
     /** 声音与命中一样允许一 tick 调度差。 */
@@ -76,6 +80,7 @@ public final class KnockMultihitGameTest {
     private static final String LEAVE_BATCH = "meridian_basic_techniques_test:knock_sound_leave";
     private static final String SPILLOVER_BATCH = "meridian_basic_techniques_test:knock_sound_spillover";
     private static final String MOB_BATCH = "meridian_basic_techniques_test:knock_sound_mob";
+    private static final String MOB_FIRST_LEVEL_BATCH = "meridian_basic_techniques_test:knock_sound_mob_first_level";
     private static boolean observerInstalled;
 
     @GameTest(maxTicks = DEFAULT_TIMEOUT, environment = MAIN_HAND_BATCH)
@@ -104,8 +109,14 @@ public final class KnockMultihitGameTest {
 
     @GameTest(maxTicks = DEFAULT_TIMEOUT, environment = MOB_BATCH)
     public void vindicatorUsesTheSameThreeAuthoritativeHits(GameTestHelper context) {
-        // 管理命令生成真炁卫道士，施放继续使用与玩家相同的正式目录。
+        // 管理命令生成真炁卫道士，施放继续使用与玩家相同的正式目录；真炁按档位起练，三击合计乘起手锁定的等级倍率。
         run(context, Mode.MOB);
+    }
+
+    @GameTest(maxTicks = DEFAULT_TIMEOUT, environment = MOB_FIRST_LEVEL_BATCH)
+    public void vindicatorBackAtFirstLevelHitsExactlyOnePointFive(GameTestHelper context) {
+        // 同样的真炁卫道士把叩门的练招等级退回一级：起手倍率是 1，三击原始总剂量回到正好 1.5 倍。
+        run(context, Mode.MOB_FIRST_LEVEL);
     }
 
     private static void run(GameTestHelper context, Mode mode) {
@@ -113,20 +124,20 @@ public final class KnockMultihitGameTest {
         var fixture = PlayerAssemblyGameTest.prepared(context);
         var target = target(context);
         LivingEntity actor = fixture.player;
-        if (mode == Mode.MOB) {
+        if (mode.mob()) {
             actor = summon(context, fixture, target);
         }
         var cast = new Trial(fixture, actor, target, mode);
         try {
             prepare(context, cast);
             long started = context.getLevel().getGameTime();
-            start(context, cast);
+            double power = start(context, cast);
             if (mode == Mode.LEAVE) {
                 context.runAfterDelay(LEAVE_TICKS, () -> target.setPos(target.position().add(LEAVE_DISTANCE, 0, 0)));
             }
             context.runAfterDelay(OBSERVE_TICKS, () -> {
                 try (cast) {
-                    verify(context, cast, started);
+                    verify(context, cast, started, power);
                     context.succeed();
                 }
             });
@@ -172,14 +183,14 @@ public final class KnockMultihitGameTest {
         var actor = trial.actor();
         var fixture = trial.fixture();
         Mode mode = trial.mode();
-        if (mode == Mode.MOB) {
+        if (mode.mob()) {
             fixture.player.setGameMode(GameType.SPECTATOR);
         } else {
             fixture.player.setGameMode(GameType.SURVIVAL);
         }
         Vec3 position = trial.target().position().add(0, 0, -TARGET_DISTANCE);
         actor.snapTo(position.x, position.y, position.z, 0, 0);
-        if (mode == Mode.MOB) {
+        if (mode.mob()) {
             // 旁观玩家与出手者同处，才能收到按距离下发的声音包。
             fixture.player.snapTo(position.x, position.y, position.z, 0, 0);
         }
@@ -189,6 +200,10 @@ public final class KnockMultihitGameTest {
         }
         actor.setItemInHand(hand, new ItemStack(Items.IRON_AXE));
         TechniqueFabric.service().learn(actor.getUUID(), PREFIX + "upper");
+        if (mode == Mode.MOB_FIRST_LEVEL) {
+            // 生成时按真炁档位补到的起始等级退回一级，走正式的调试入口。
+            TechniqueFabric.service().setPractice(actor.getUUID(), PREFIX + "knock", FIRST_LEVEL);
+        }
         var viewer = fixture.player;
         int watched = BasicTestCommands.run(viewer.createCommandSourceStack().withPermission(COMMAND_PERMISSION),
                 "meridian watch damage on");
@@ -200,15 +215,15 @@ public final class KnockMultihitGameTest {
         fixture.connection.sounds.clear();
     }
 
-    private static void start(GameTestHelper context, Trial trial) {
-        // 普通起手保留绝对时间零点，前两段也必须由功法调度器分发。
+    private static double start(GameTestHelper context, Trial trial) {
+        // 普通起手保留绝对时间零点，前两段也必须由功法调度器分发；返回这次起手锁定的等级倍率。
         var actor = trial.actor();
         var technique = TechniqueReference.newBuilder()
                 .setId(PREFIX + "knock")
                 .setVersion(1)
                 .build();
         String bodyId = trial.fixture().body().snapshot().id().value();
-        if (trial.mode() == Mode.MOB) {
+        if (trial.mode().mob()) {
             bodyId = inspect(actor).getId();
         }
         var request = CastRequest.newBuilder()
@@ -220,9 +235,22 @@ public final class KnockMultihitGameTest {
         var result = TechniqueFabric.service().cast(actor.getUUID(), request);
         context.assertTrue(result.getFailure() == TechniqueFailure.TECHNIQUE_FAILURE_UNSPECIFIED,
                 "叩门起手失败：" + result);
+        return lockedPower(context, trial, request.getCastId());
     }
 
-    private static void verify(GameTestHelper context, Trial trial, long started) {
+    private static double lockedPower(GameTestHelper context, Trial trial, String castId) {
+        // 倍率从身上这次施放的记录读（起手时按当时等级锁定），测试不另抄一份等级表。
+        var progress = TechniqueState.read(trial.fixture().body().snapshot());
+        if (trial.mode().mob()) {
+            progress = TechniqueState.read(BodyProtobuf.fromMessage(inspect(trial.actor())));
+        }
+        var active = progress.getActiveCast();
+        context.assertTrue(active.getRequest().getCastId().equals(castId) && active.hasPractice(),
+                "身上没有这次叩门锁定的练招倍率：" + active.getRequest().getCastId());
+        return active.getPractice().getPowerMultiplier();
+    }
+
+    private static void verify(GameTestHelper context, Trial trial, long started, double power) {
         // 每次受伤既有已提交回执又重置闪红时间；末击后工具只磨损一次。
         var target = trial.target();
         Mode mode = trial.mode();
@@ -245,9 +273,17 @@ public final class KnockMultihitGameTest {
                 context.assertTrue(result.health().getDamageResolution().hasSpillover(), "本击未蔓延");
             }
         }
+        if (mode == Mode.MOB) {
+            // 真炁卫道士按档位起练，倍率高于一级，这条才测得到倍率乘进了剂量。
+            context.assertTrue(power > FIRST_LEVEL, "真炁卫道士起手锁定的倍率没有高于一级：" + power);
+        } else {
+            // 新玩家和退回一级的卫道士：起手倍率正好是 1。
+            context.assertTrue(power == FIRST_LEVEL, "一级出手锁定的倍率不是 1：" + power);
+        }
         if (mode != Mode.LEAVE) {
-            context.assertTrue(Math.abs(target.hits.stream().mapToDouble(Hit::dose).sum() - RAW_TOTAL) < EPSILON,
-                    "三击原始总剂量不是 1.5 倍");
+            double total = target.hits.stream().mapToDouble(Hit::dose).sum();
+            context.assertTrue(Math.abs(total - RAW_TOTAL * power) < EPSILON,
+                    "三击原始总剂量不是 1.5 × 起手锁定倍率 " + power + "：" + total);
         }
         verifyLogsAndWear(context, trial, expected);
         verifySounds(context, trial, started);
@@ -258,7 +294,7 @@ public final class KnockMultihitGameTest {
         var actor = trial.actor();
         var packets = trial.fixture().connection.packets;
         Mode mode = trial.mode();
-        if (mode == Mode.MOB) {
+        if (mode.mob()) {
             context.assertTrue(actor.getMainHandItem().getDamageValue() == 0, "生物错误扣耐久");
             return;
         }
@@ -316,7 +352,7 @@ public final class KnockMultihitGameTest {
         var expected = new ArrayList<ExpectedSound>();
         Vec3 caster = trial.actor().position();
         SoundSource source = SoundSource.PLAYERS;
-        if (trial.mode() == Mode.MOB) {
+        if (trial.mode().mob()) {
             source = SoundSource.HOSTILE;
         }
         for (TimedCue timed : cues) {
@@ -411,7 +447,14 @@ public final class KnockMultihitGameTest {
         }
     }
 
-    private enum Mode { MAIN_HAND, OFF_HAND, LEAVE, SPILLOVER, MOB }
+    private enum Mode {
+        MAIN_HAND, OFF_HAND, LEAVE, SPILLOVER, MOB, MOB_FIRST_LEVEL;
+
+        boolean mob() {
+            // 卫道士出手：真炁起始等级照旧，或把叩门退回一级。
+            return this == MOB || this == MOB_FIRST_LEVEL;
+        }
+    }
     private record Hit(long tick, float dose, int hurtTime, Vec3 position) { }
     private record TimedCue(long ticks, SoundCue cue) { }
 

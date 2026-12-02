@@ -36,5 +36,21 @@
   "codex.power.meridian_basic_techniques.breath_volume": "Halt your stride, open the chest, and draw in breath. After hard miles on the road, exhaling the stale air clears the ache from weary limbs in no time.",
   "codex.power.meridian_basic_techniques.light_step_volume": "Borrowed from crag goats on sheer cliffs: a light tap off the stone, a tuck of the waist, and you spring clean over a ledge taller than a man.",
   "codex.power.meridian_basic_techniques.charge_volume": "Learned from smiths raising heavy hammers: sink the shoulders, pack your breath deep in the gut, and the blow lands with brutal, unyielding weight.",
-  "status_group.meridian_basic_techniques.technique": "Techniques"
+  "status_group.meridian_basic_techniques.technique": "Techniques",
+  "technique.meridian_basic_techniques.breath_volume.studied.1": "Left by an old hermit healer, this scroll was meant to soothe the lungs and nurture inner breath.",
+  "technique.meridian_basic_techniques.breath_volume.studied.2": "Breath sinks into the dantian, the chest expanding like bellows until the lungs feel clear.",
+  "technique.meridian_basic_techniques.breath_volume.studied.3": "Even after a hard march, the chest no longer tightens, and every breath remains slow and even.",
+  "technique.meridian_basic_techniques.breath_volume.studied.4": "Deep breath brings composure; with steady lungs in a fight, every move feels far more grounded.",
+  "technique.meridian_basic_techniques.light_step_volume.studied.1": "With qi guiding my soles, dry leaves stir without a sound; true lightness lies in steady breath, not hurried steps.",
+  "technique.meridian_basic_techniques.light_step_volume.studied.2": "Left by an old caravan guard, these plain words hold the knack for sparing one's strength on endless roads.",
+  "technique.meridian_basic_techniques.light_step_volume.studied.3": "Now that strength flows through my leg meridians, my ankles feel buoyant, landing without a hint of heaviness.",
+  "technique.meridian_basic_techniques.light_step_volume.studied.4": "Though the Light Step is a modest beginning, once woven into bone and blood, crossing streams and stones comes with ease.",
+  "technique.meridian_basic_techniques.charge_volume.studied.1": "Holding qi in the meridians without haste teaches the true weight of stillness.",
+  "technique.meridian_basic_techniques.charge_volume.studied.2": "Sinews settle as breath builds force within, coiling taut like a drawn bow.",
+  "technique.meridian_basic_techniques.charge_volume.studied.3": "Born from elders watching the gathering tides, this scroll lays the groundwork for every strike.",
+  "technique.meridian_basic_techniques.charge_volume.studied.4": "Never rush a blow; wait till your core coils into silent thunder, then let it fly.",
+  "technique.meridian_basic_techniques.later_breathing_volume.studied.1": "With each breath, stale air fades and my qi sinks into the dantian like a stream meeting the sea.",
+  "technique.meridian_basic_techniques.later_breathing_volume.studied.2": "This Breathing Volume comes from an old art of healers and fighters, meant to nourish the organs.",
+  "technique.meridian_basic_techniques.later_breathing_volume.studied.3": "Once this long breath flows smoothly, even a full day on the road leaves no tightness in my chest.",
+  "technique.meridian_basic_techniques.later_breathing_volume.studied.4": "Drawing qi takes no forced inhale; when the mind stills, breath follows the meridians on its own."
 }

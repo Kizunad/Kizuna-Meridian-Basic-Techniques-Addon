@@ -36,5 +36,21 @@
   "codex.power.meridian_basic_techniques.breath_volume": "歇步宽胸纳气，长路奔波之后徐徐吐浊，两臂与两腿的疲惫自能飞快消解。",
   "codex.power.meridian_basic_techniques.light_step_volume": "学来陡崖山羊的借力巧劲，蹄尖微点借反劲收腹一纵，便能跃上一人高崖。",
   "codex.power.meridian_basic_techniques.charge_volume": "学铁匠举锤沉肩，把胸腹这口气沉实稳住，再挥臂出手力道暴涨、沉猛刚劲。",
-  "status_group.meridian_basic_techniques.technique": "运功"
+  "status_group.meridian_basic_techniques.technique": "运功",
+  "technique.meridian_basic_techniques.breath_volume.studied.1": "此卷乃昔年隐医所留，本为行脚之人调顺肺腑、涵养内息之法。",
+  "technique.meridian_basic_techniques.breath_volume.studied.2": "气息沉入丹田，胸腹间如风箱舒卷，肺腑顿时清凉通透。",
+  "technique.meridian_basic_techniques.breath_volume.studied.3": "纵使长途疾走，胸口也不复闷痛，呼吸依然匀净绵长。",
+  "technique.meridian_basic_techniques.breath_volume.studied.4": "吐纳深沉方知从容，临敌时气息不乱，出招自然稳重许多。",
+  "technique.meridian_basic_techniques.light_step_volume.studied.1": "气行足底，踏过枯叶竟无声息，原来身轻不在步急，而在气稳。",
+  "technique.meridian_basic_techniques.light_step_volume.studied.2": "此卷原是昔年老镖师所留，言辞虽朴，却藏着长途奔波的省力巧劲。",
+  "technique.meridian_basic_techniques.light_step_volume.studied.3": "如今劲随脉走，提气迈步时只觉足踝轻灵，落地再无丝毫滞重。",
+  "technique.meridian_basic_techniques.light_step_volume.studied.4": "轻步虽是基础浅法，真练进了骨血，往后踏石过涧也能从容自如。",
+  "technique.meridian_basic_techniques.charge_volume.studied.1": "气走经脉而不急发，劲力蓄而不泄，方知沉稳为何。",
+  "technique.meridian_basic_techniques.charge_volume.studied.2": "筋骨沉凝，呼吸间内劲节节攀升，待发之势犹如满弓。",
+  "technique.meridian_basic_techniques.charge_volume.studied.3": "这卷蓄力法乃前人观潮所悟，本就是为武者打根基用的。",
+  "technique.meridian_basic_techniques.charge_volume.studied.4": "莫贪出手之快，待丹田那股劲攥成沉雷，一击方能透骨。",
+  "technique.meridian_basic_techniques.later_breathing_volume.studied.1": "吐纳之间，浊气渐消，气息如细流归海，沉入丹田。",
+  "technique.meridian_basic_techniques.later_breathing_volume.studied.2": "这卷《纳息篇》原是医武同源的旧法，专用来调养内腑。",
+  "technique.meridian_basic_techniques.later_breathing_volume.studied.3": "练顺了这口长息，哪怕奔波整日，胸口也再无滞闷。",
+  "technique.meridian_basic_techniques.later_breathing_volume.studied.4": "纳气原不在勉强深吸，心神既静，气息自会循脉而行。"
 }

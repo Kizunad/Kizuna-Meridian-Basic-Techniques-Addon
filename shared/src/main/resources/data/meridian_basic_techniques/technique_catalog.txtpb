@@ -52,8 +52,7 @@ definitions {
     support { role: AI_ROLE_GUARD }
   }
   presentation {
-    # 暂用现有手臂蓄力图标，避免目录引用缺失资源。
-    icon_id: "meridian_basic_techniques:charge"
+    icon_id: "meridian_basic_techniques:guard"
     display_name: "格挡"
     description: "村口的老更夫夜里撞见醉汉抡棍，不躲也不跑，只把两条小臂往头前一并，肘尖收住心口。棍子砸下来，疼是疼在胳膊上，头脸和胸腹却护住了。他说这算不得功夫，谁家孩子挨打时都会，只是长大了反倒忘了。后来他巡夜带了把短斧，再有人抡棍，就把斧子横过来架在身前：力道多半叫斧子吃了去，胳膊上只剩一阵麻。他也说了，架得多了斧口要崩，真碎在手里的那一下，还得拿臂骨去接。"
   }
@@ -455,7 +454,7 @@ definitions {
     factors { intake_multiplier: 1.5 respiratory_work_multiplier: 0.5 }
   }
   presentation {
-    icon_id: "meridian_basic_techniques:breath"
+    icon_id: "meridian_basic_techniques:later_breathing"
     display_name: "溯息诀"
     description: "运功须以真元维持，即使未在吐纳，真元也会渐渐耗去。吐纳时纳气更多，呼吸也较省力。"
   }

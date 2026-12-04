@@ -43,6 +43,19 @@ sunburst 的正文区灰度标准差略低（1.52 对 1.64）；选择依据是�
 | 轻步 | `meridian_basic_techniques:light_step` | [PNG](../../fabric/src/main/resources/assets/meridian_basic_techniques/textures/gui/technique/light_step.png) | [PNG](../../fabric/src/main/resources/assets/meridian_basic_techniques/textures/gui/technique/light_step_64.png) | [提示词](#prompt-light-step) |
 | 蓄力 | `meridian_basic_techniques:charge` | [PNG](../../fabric/src/main/resources/assets/meridian_basic_techniques/textures/gui/technique/charge.png) | [PNG](../../fabric/src/main/resources/assets/meridian_basic_techniques/textures/gui/technique/charge_64.png) | [提示词](#prompt-charge) |
 
+## 12-04 复用普查补图
+
+查出三处借用：后天吐纳状态图与调息图字节相同、格挡战斗图标借用蓄力、溯息诀战斗图标借用调息；后天吐纳卷也没有自己的阅读背景。现已各补一张独立图（CPA `gpt-image-2.5-sunburst`，战斗图标以调息、轻步、蓄力三张为风格参照；提示词与原稿见 `~/Code/Kizuna-remote-session/handoff/i5-c4-c8-work/reuse-art/`）：
+
+| 项 | 资源 | 图形 |
+|---|---|---|
+| 后天吐纳状态 | `textures/mob_effect/later_breathing.png`（18×18） | 玉绿与灰两条气带内卷成圆涡 |
+| 格挡战斗图标 | `textures/gui/technique/guard.png`、`guard_64.png` | 双小臂交叉护头，肘收心口 |
+| 溯息诀战斗图标 | `textures/gui/technique/later_breathing.png`、`later_breathing_64.png` | 站立侧身，玉绿气带自鼻入、金光落丹田 |
+| 纳息篇阅读背景 | `textures/gui/scroll/later_breathing_volume.png`（1536×1024） | 青碧底，向中心收拢的同心气环 |
+
+目录 `guard` 的 `icon_id` 改为 `guard`，`later_breathing` 改为 `later_breathing`。陈恪守架的图标在 Story 仓。
+
 ## 后处理
 
 轻身状态图标为 [18×18 RGBA PNG](../../fabric/src/main/resources/assets/meridian_basic_techniques/textures/mob_effect/light_body.png)。

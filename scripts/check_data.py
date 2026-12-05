@@ -13,7 +13,7 @@ def main() -> int:
     assert metadata["environment"] == "*", "客户端也须加载图标资源"
     assert not metadata.get("entrypoints") and not metadata.get("mixins"), "正式包必须是纯数据"
     assert metadata["custom"]["meridian_technique:catalogs"] == catalog
-    for dependency in ("meridian_technique", "meridian_human_host"):
+    for dependency in ("meridian_technique", "meridian_human_host", "meridian_progression"):
         assert dependency in metadata["depends"], f"缺少硬依赖 {dependency}"
     assert list((root / "shared/src/main/resources").rglob("*.txtpb")) == [
         root / "shared/src/main/resources" / catalog

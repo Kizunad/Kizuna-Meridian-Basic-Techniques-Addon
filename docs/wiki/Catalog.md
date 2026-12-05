@@ -1,15 +1,17 @@
 # 目录与数值
 
 唯一目录源为 `shared/src/main/resources/data/meridian_basic_techniques/technique_catalog.txtpb`。
-schema 1，命名空间 `meridian_basic_techniques`，绑定模板 `human:adult` 版本 1。
+schema 1，命名空间 `meridian_basic_techniques`，绑定模板组 `human:humanoid`（玩家与各类人生物共用）。
 书 ID 为 `meridian_basic_techniques:basic`，三卷分别为 `breath_volume`、`light_step_volume`、`charge_volume`；
 每卷只含同名一式，无前置卷，均为版本 1、最低境界游炁。
+三卷都有卷轴物品；生存里由七种生人（村民、流浪商人、掠夺者、卫道士、唤魔者、女巫、幻术师）修成游炁、真炁后学会，
+玩家亲手杀死会这一卷的生人时按 0.05 掉一卷（占位）。格挡是天生会的守式，不进卷、没有卷轴。
 
 | 式 path | 类别 | 来源与执行标签 | 总真元费用 | 起手/收势 | 冷却 |
 |---|---|---|---|---|---|
 | breath | 恢复 | layer_wandering_qi；breathing；arm_muscle、leg_muscle | 10 | 1.1/0.9 s | 20 s |
 | light_step | 增益 | foot_meridian；leg_muscle | 15 | 0.28/0.2 s | 3 s |
-| charge | 增益 | hand_meridian；arm_muscle | 15 | 1.6/0.4 s | 10 s |
+| charge | 增益 | hand_meridian；arm_muscle | 8 | 1.6/0.4 s | 10 s |
 
 标签均以 `human:` 开头。来源须已开拓，匹配模块最多 16 个；总真元费用在绑定来源间 EVEN 均分，
 不是每条经脉重复扣费。三式均接受任意属性、相态不低于游离态的真元
@@ -24,8 +26,9 @@ schema 1，命名空间 `meridian_basic_techniques`，绑定模板 `human:adult`
 
 ### 后世吐纳法
 
-独立书 `later_breathing_book` 仅含 `later_breathing_volume` 一卷和 `later_breathing` 一式。
-重生出身选定时学会该卷。目录关闭实体卷轴，卷无掉落条目。
+独立书 `later_breathing_book`（《溯息经》）仅含 `later_breathing_volume`（《纳息篇》）一卷和 `later_breathing`（溯息诀）一式。
+重生出身选定时学会该卷。这一卷是普通卷轴：有卷轴物品和图标，进创造栏和功法谱，但没有掉落条目，生存里拿不到。
+运功期间挂原版状态 `meridian_basic_techniques:later_breathing`（溯息运功）。
 起式 100 毫秒后进入运功，每身体秒从全身经脉内腔支付 0.005 元，未开脉也能付费。
 运功期间实际吐纳的摄入量与每肺摄入上限乘 1.5，吸呼所用膈肌做功乘 0.5。开始吐纳仍由玩家操作。
 
@@ -51,6 +54,8 @@ schema 1，命名空间 `meridian_basic_techniques`，绑定模板 `human:adult`
 状态内先增强、随后乏力，乏力平台倍率 ×0.85，到期回到正常。倍率由 Framework 计算，不另加原版力量或伤害倍率。
 两式起手中断不产生状态或修正，费用仍不退。起效后可正常移动、攻击或退出战斗架势。
 同种状态刷新时长并重启曲线，不叠加；调息、蓄力、轻身独立倒计时，可同时存在。
+调息、轻身、蓄力和溯息运功四种状态归入状态分类「运功」（`status_groups/technique.json`），
+五脏诀的五种强身状态也追加进这一类。
 到期、牛奶、命令清除或死亡会撤销状态自有修正，旧存档已经登记的普通功法曲线继续完整运行。
 轻步在起手结束时给予原版状态 `meridian_basic_techniques:light_body`，持续 20 s，重复施放只刷新时长，
 无粒子、ambient、显示图标；原版 `/effect give` 可以直接给予。地面跳跃变为跃步，潜行保持普通跳跃。

@@ -15,6 +15,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -36,6 +37,9 @@ public final class GuardHitCostGameTest {
     private static final int ABSORPTION_HP_PER_LEVEL = 4;
     private static final int LIGHT_WEAR = 7;
     private static final int HEAVY_WEAR = 13;
+    private static boolean listening;
+    /** 正在打的这一下：只收打在这个玩家身上、来源是这一次的通知；不在打时为空。 */
+    private static Capture capture;
     private enum Path { NORMAL, DIRECT }
     private enum Defense { ARMED, ARMORED, ABSORBED, REAR }
 
@@ -51,7 +55,10 @@ public final class GuardHitCostGameTest {
             }
         }
         context.runAfterDelay(WARMUP, () -> {
+            int observersBefore = observerCount();
             checks.forEach(Runnable::run);
+            int added = observerCount() - observersBefore;
+            context.assertTrue(added <= 1, checks.size() + " 次打击后伤害观察器多了 " + added + " 个，不能每击注册一个");
             context.succeed();
         });
     }
@@ -140,18 +147,43 @@ public final class GuardHitCostGameTest {
         var type = context.getLevel().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(key);
         var source = new DamageSource(type, attacker);
         List<VanillaDamageFabric.DamageEvent> events = new ArrayList<>();
-        VanillaDamageFabric.registerDamageObserver(event -> {
-            if (event.target() == player && event.source() == source) {
-                events.add(event);
+        listen();
+        capture = new Capture(player, source, events);
+        try {
+            if (path == Path.NORMAL) {
+                player.hurtServer(context.getLevel(), source, dose);
+            } else {
+                VanillaDamageFabric.damageDirect(new VanillaDamageFabric.DirectDamage(player, source, "head", dose));
             }
-        });
-        if (path == Path.NORMAL) {
-            player.hurtServer(context.getLevel(), source, dose);
-        } else {
-            VanillaDamageFabric.damageDirect(new VanillaDamageFabric.DirectDamage(player, source, "head", dose));
+        } finally {
+            capture = null;
         }
         context.assertTrue(events.size() == 1, "每击应只有一次成功通知 " + path + "/" + defense + " " + events.size());
         return events.getFirst();
+    }
+
+    private static void listen() {
+        // Damage 没有注销观察器的入口：整个类只注册一次，每击把要收的那一下放进 capture，打完清掉。
+        if (!listening) {
+            listening = true;
+            VanillaDamageFabric.registerDamageObserver(event -> {
+                Capture current = capture;
+                if (current != null && event.target() == current.target() && event.source() == current.source()) {
+                    current.events().add(event);
+                }
+            });
+        }
+    }
+
+    private static int observerCount() {
+        // 读 Damage 的观察器表长度：它没有注销入口，测试只能注册一次，不能每击留下一个。
+        try {
+            var field = VanillaDamageFabric.class.getDeclaredField("damageObservers");
+            field.setAccessible(true);
+            return ((List<?>) field.get(null)).size();
+        } catch (ReflectiveOperationException unreadable) {
+            throw new IllegalStateException("读不到 Damage 的观察器表", unreadable);
+        }
     }
 
     private static double paid(BodySnapshot before, BodySnapshot after) {
@@ -163,5 +195,10 @@ public final class GuardHitCostGameTest {
         var original = HumanStamina.from(BodyProtobuf.fromMessage(before));
         var charged = HumanStamina.from(BodyProtobuf.fromMessage(fatigueOnly.build()));
         return original.availableJoules() - charged.availableJoules();
+    }
+
+    /** 一次打击要收的通知：被打的人、伤害来源、收到哪里。 */
+    private record Capture(LivingEntity target, DamageSource source,
+                           List<VanillaDamageFabric.DamageEvent> events) {
     }
 }

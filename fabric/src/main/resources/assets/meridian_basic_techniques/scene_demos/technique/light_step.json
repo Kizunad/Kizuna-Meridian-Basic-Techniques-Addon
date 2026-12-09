@@ -1,0 +1,377 @@
+{
+  "title": "technique.meridian_basic_techniques.light_step",
+  "camera": {
+    "yaw": 12,
+    "pitch": 14,
+    "zoom": 0.75,
+    "focus": [
+      5.0,
+      2.3,
+      1.5
+    ]
+  },
+  "blocks": [
+    {
+      "at": [
+        1,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        1,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        1,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        4,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        4,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        4,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        5,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        5,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        5,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        6,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        6,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        6,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        7,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        7,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        7,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        8,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        8,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        8,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        9,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        9,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        9,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    }
+  ],
+  "actors": [
+    {
+      "id": "hero",
+      "type": "player",
+      "at": [
+        1.5,
+        1,
+        1.5
+      ],
+      "yaw": -90
+    }
+  ],
+  "steps": [
+    {
+      "text": "demo.meridian_basic_techniques.light_step.press",
+      "ticks": 44,
+      "actions": [
+        {
+          "do": "key",
+          "key": "$technique_key",
+          "label": "$technique_slot",
+          "press_at": 0.227
+        },
+        {
+          "do": "highlight",
+          "box": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            1
+          ],
+          "tone": "note",
+          "label": "demo.meridian_basic_techniques.light_step.label.effect",
+          "from": 0.355
+        },
+        {
+          "do": "particles",
+          "kind": "spark",
+          "at": [
+            1.5,
+            1.3,
+            1.5
+          ],
+          "spread": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "count": 8,
+          "from": 0.355,
+          "to": 0.536
+        }
+      ],
+      "detail": "demo.meridian_basic_techniques.light_step.press.detail"
+    },
+    {
+      "text": "demo.meridian_basic_techniques.light_step.jump",
+      "detail": "demo.meridian_basic_techniques.light_step.jump.detail",
+      "ticks": 46,
+      "actions": [
+        {
+          "do": "key",
+          "key": "key.jump",
+          "label": "key.jump",
+          "press_at": 0.217
+        },
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "technique_leap",
+          "progress": [
+            0,
+            1
+          ],
+          "from": 0.217,
+          "to": 0.391
+        },
+        {
+          "do": "move",
+          "actor": "hero",
+          "yaw": [
+            -90,
+            -90
+          ],
+          "path": [
+            [
+              1.5,
+              1,
+              1.5
+            ],
+            [
+              5.0,
+              3.2,
+              1.5
+            ]
+          ],
+          "from": 0.217,
+          "to": 0.37
+        },
+        {
+          "do": "move",
+          "actor": "hero",
+          "yaw": [
+            -90,
+            -90
+          ],
+          "path": [
+            [
+              5.0,
+              3.2,
+              1.5
+            ],
+            [
+              8.5,
+              1,
+              1.5
+            ]
+          ],
+          "from": 0.37,
+          "to": 0.522
+        },
+        {
+          "do": "highlight",
+          "box": [
+            2,
+            1,
+            1,
+            8,
+            1,
+            1
+          ],
+          "tone": "place",
+          "label": "demo.meridian_basic_techniques.light_step.label.reach"
+        }
+      ]
+    },
+    {
+      "text": "demo.meridian_basic_techniques.light_step.note",
+      "ticks": 40,
+      "actions": [],
+      "detail": "demo.meridian_basic_techniques.light_step.note.detail"
+    }
+  ]
+}

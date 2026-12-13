@@ -29,6 +29,13 @@ definitions {
     }
   }
   effects {
+    at_millis: 0
+    sound {
+      sound_id: "meridian_basic_techniques:technique.guard" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
+  effects {
     at_millis: 400
     guard {
       angle { value: 120 unit: DEGREE }

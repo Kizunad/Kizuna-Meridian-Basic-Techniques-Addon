@@ -1,0 +1,8 @@
+{
+  "technique.guard": {
+    "subtitle": "subtitles.meridian_technique.pool.palm",
+    "sounds": [
+      "meridian_technique:pool/palm/swing_a"
+    ]
+  }
+}

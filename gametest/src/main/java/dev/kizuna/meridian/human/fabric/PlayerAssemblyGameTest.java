@@ -20,6 +20,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import java.util.List;
 import java.util.Set;
@@ -146,10 +147,16 @@ public final class PlayerAssemblyGameTest {
     }
 
     private static void positionForStep(GameTestHelper context, BasicTestPlayer fixture, int laneOffset) {
-        // 独立空中通道避免随机登录位置碰到场地方块；正式传送包仍由移动夹具确认。
+        // 独立高处通道避免随机登录位置碰到场地方块；正式传送包仍由移动夹具确认。
         var relative = new BlockPos(1 + laneOffset, STEP_HEIGHT, 1);
+        standOn(context, relative);
         Vec3 position = Vec3.atBottomCenterOf(context.absolutePos(relative));
         fixture.player.connection.teleport(position.x, position.y, position.z, 0, 0);
+    }
+
+    static void standOn(GameTestHelper context, BlockPos feet) {
+        // 起跳的着地判断看脚下碰撞，不认 onGround 标记，夹具要给一块真实地面。
+        context.setBlock(feet.below(), Blocks.STONE);
     }
 
     static BasicTestPlayer prepared(GameTestHelper context) {

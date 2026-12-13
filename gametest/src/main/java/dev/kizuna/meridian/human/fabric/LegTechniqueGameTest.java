@@ -145,6 +145,7 @@ public final class LegTechniqueGameTest {
         context.assertTrue(binding.hasBinding(), "槽位仍拦截 " + technique + "：" + binding.getFailure());
         if (technique.equals(STEP)) {
             TechniqueStatusBenefits.apply(fixture.player, definition.getEffects(0).getStatusBenefit());
+            PlayerAssemblyGameTest.standOn(context, new BlockPos(1, PLAYER_HEIGHT, 1));
             fixture.player.setOnGround(true /* onGround */);
             context.assertTrue(TechniqueLeaps.jump(fixture.player) == TechniqueLeaps.Jump.ORDINARY,
                     "轻身未在做功预算不足时退回普通跳");

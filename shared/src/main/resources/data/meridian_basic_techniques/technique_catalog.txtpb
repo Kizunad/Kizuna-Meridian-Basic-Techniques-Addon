@@ -288,7 +288,7 @@ definitions {
         maximum_drop: 4
         snap_radius: 2
         landing_delay_ticks: 6
-        presentation_id: "meridian_basic_techniques:technique_dash"
+        presentation_id: "meridian_basic_techniques:technique_leap"
         ai_minimum_distance: 4
         ai_decision_ticks: 6
         failure_translation_key: "message.meridian_basic_techniques.weak_legs"
@@ -459,6 +459,12 @@ definitions {
     color_rgb: 3178400
     qi_per_second: 0.005
     factors { intake_multiplier: 1.5 respiratory_work_multiplier: 0.5 }
+  }
+  # 溯息诀起式（PA suxi_enter，1.5 秒播完）：坐胯沉身、两掌叠到小腹前，一提一沉吸呼一口就起身入式。
+  # 运功开关起手只有 100 毫秒，剪辑按 ONCE 播完整段，不随起手结束停；不借调息（technique_breath）。
+  effects {
+    at_millis: 0
+    presentation { id: "meridian_basic_techniques:suxi_enter" duration: ONCE start_millis: 0 }
   }
   presentation {
     icon_id: "meridian_basic_techniques:later_breathing"

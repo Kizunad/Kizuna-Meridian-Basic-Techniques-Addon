@@ -22,10 +22,9 @@ Threatening 学卷表让这七种生人修成游炁、真炁后都会这三卷�
 正文在中央纸面内换行和滚动；专属图缺失时使用功法库通用背景，每个缺失资源只警告一次。
 
 调息、蓄力在起手开始发送持续表现，收势结束停止。表现 ID 为
-`meridian_basic_techniques:technique_breath`、`:technique_charge`、`:technique_dash`。
-Human 宿主负责映射 Players-Animation 的同名动作；`technique_dash` 须按实际冲量相对人物朝向，
-选择 `technique_dash_forward/left/right/back` 四向。动画素材时长与功法效果时长分别由各自系统管理。
-轻步施放只给予轻身，实际起跳才借用 `technique_dash`，落地停止；专属跃步动画尚未制作。
+`meridian_basic_techniques:technique_breath`、`:technique_charge`，轻步跃步为 `:technique_leap`。
+Human 宿主去掉命名空间直接播 Players-Animation 的同名动作。动画素材时长与功法效果时长分别由各自系统管理。
+轻步施放只给予轻身，实际起跳才播专属跃步 `technique_leap`（蹬地前冲、收腿前伸，保持到落地），落地停止。
 本仓不实现动画或运行时 Java；必需宿主与动画模块按整套装配安装。
 
 三式都用功法库的 `sound` 效果（`SoundCue`）配原版音效，不带音频文件。服务端在 `at_millis` 时刻、施放者位置

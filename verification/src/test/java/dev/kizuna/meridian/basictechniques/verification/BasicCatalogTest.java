@@ -20,13 +20,16 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 public final class BasicCatalogTest {
-    private static final int TECHNIQUE_COUNT = 5;
-    private static final int VOLUME_COUNT = 4;
+    private static final int TECHNIQUE_COUNT = 7;
+    private static final int VOLUME_COUNT = 5;
     private static final int BOOK_COUNT = 2;
     private static final String BASIC_BOOK = "meridian_basic_techniques:basic";
     private static final String REBORN = "meridian_basic_techniques:later_breathing";
     private static final String REBORN_BOOK = REBORN + "_book";
     private static final String REBORN_VOLUME = REBORN + "_volume";
+    private static final String BODY_VOLUME = "meridian_basic_techniques:body_volume";
+    private static final List<String> BODY_TECHNIQUES = List.of("meridian_basic_techniques:stone_lock_lift",
+            "meridian_basic_techniques:sand_palm");
     private static final int STEP_MUSCLES = 6;
     private static final double STEP_TOTAL_POWER = 800;
     private static final double EPSILON = 0.000001;
@@ -52,7 +55,7 @@ public final class BasicCatalogTest {
 
     @Test
     public void catalogValidatesIndependentVolumesAndPresentationLifetimes() throws Exception {
-        // 三卷互不依赖；天生守式的表现只保持到生效段结束。
+        // 各卷互不依赖；练身卷收两门练法，其余每卷一式；天生守式的表现只保持到生效段结束。
         var registry = BasicTechniquesCatalog.registry(BasicTechniquesCatalog.load());
         var definitions = registry.definitions();
         var volumes = registry.volumes();
@@ -61,6 +64,10 @@ public final class BasicCatalogTest {
         assertEquals(BOOK_COUNT, registry.books().size());
         for (var volume : volumes) {
             assertEquals(0, volume.getPrerequisiteVolumeIdsCount());
+            if (volume.getId().equals(BODY_VOLUME)) {
+                assertEquals(BODY_TECHNIQUES, volume.getTechniquesList().stream().map(ref -> ref.getId()).toList());
+                continue;
+            }
             assertEquals(1, volume.getTechniquesCount());
         }
         for (var definition : definitions) {
@@ -88,12 +95,16 @@ public final class BasicCatalogTest {
 
     @Test
     public void learnedTechniquesAcceptAnyAttributeAtOrAboveFreePhase() throws Exception {
-        // 三式只限制最低相态，不把属性或游离态精确匹配带回正式目录。
+        // 三式只限制最低相态，不把属性或游离态精确匹配带回正式目录；练身卷的练法只花体力，不耗炁。
         var registry = BasicTechniquesCatalog.registry(BasicTechniquesCatalog.load());
         var definitions = registry.definitions();
         assertEquals(TECHNIQUE_COUNT, definitions.size());
         for (var definition : definitions) {
             if (definition.getInnate() || definition.getId().equals(REBORN)) {
+                continue;
+            }
+            if (BODY_TECHNIQUES.contains(definition.getId())) {
+                assertEquals(0, definition.getCost().getQiCount());
                 continue;
             }
             var techniqueCost = definition.getCost();
@@ -107,7 +118,7 @@ public final class BasicCatalogTest {
 
     @Test
     public void wanderingAndTrueQiBindOnlyOpenedMatchingSources() throws Exception {
-        // 相同成人模板在两个境界上都按当前开拓事实判定，不因境界较高自动开脉。
+        // 相同成人模板在两个境界上都按当前开拓事实判定，不因境界较高自动开脉；练身卷的练法不要求开脉。
         var registry = BasicTechniquesCatalog.registry(BasicTechniquesCatalog.load());
         for (Realm realm : new Realm[]{Realm.WANDERING_QI, Realm.TRUE_QI}) {
             var closed = BasicBodies.adult(realm, BasicBodies.Opening.CLOSED);
@@ -116,7 +127,7 @@ public final class BasicCatalogTest {
                 if (definition.getInnate()) {
                     continue;
                 }
-                if (definition.getId().equals(REBORN)) {
+                if (definition.getId().equals(REBORN) || BODY_TECHNIQUES.contains(definition.getId())) {
                     assertTrue(TechniqueBinder.bind(closed, definition).hasBinding());
                     continue;
                 }

@@ -1,0 +1,182 @@
+{
+  "title": "technique.meridian_basic_techniques.sand_palm",
+  "camera": {
+    "yaw": 22,
+    "pitch": 12,
+    "zoom": 1.35,
+    "focus": [
+      2.2,
+      1.6,
+      1.5
+    ]
+  },
+  "blocks": [
+    {
+      "at": [
+        1,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        1,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        1,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        1,
+        1
+      ],
+      "state": "meridian_human_host:sand_basin"
+    }
+  ],
+  "actors": [
+    {
+      "id": "hero",
+      "type": "player",
+      "at": [
+        1.76,
+        1,
+        1.5
+      ],
+      "yaw": -90
+    }
+  ],
+  "steps": [
+    {
+      "text": "demo.meridian_basic_techniques.sand_palm.ready",
+      "ticks": 30,
+      "actions": [
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "sand_palm_strike",
+          "progress": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "text": "demo.meridian_basic_techniques.sand_palm.press",
+      "ticks": 66,
+      "actions": [
+        {
+          "do": "key",
+          "key": "$technique_key",
+          "label": "$technique_slot",
+          "press_at": 0.152
+        },
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "sand_palm_strike",
+          "progress": [
+            0,
+            1.0
+          ],
+          "from": 0.152,
+          "to": 0.848
+        },
+        {
+          "do": "highlight",
+          "box": [
+            2,
+            1,
+            1,
+            2,
+            1,
+            1
+          ],
+          "tone": "note",
+          "label": "demo.meridian_basic_techniques.sand_palm.label.effect",
+          "from": 0.152
+        }
+      ],
+      "detail": "demo.meridian_basic_techniques.sand_palm.press.detail"
+    },
+    {
+      "text": "demo.meridian_basic_techniques.sand_palm.note",
+      "ticks": 40,
+      "actions": [
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "sand_palm_strike_exit",
+          "progress": [
+            0,
+            1.0
+          ],
+          "to": 0.3
+        }
+      ],
+      "detail": "demo.meridian_basic_techniques.sand_palm.note.detail"
+    }
+  ]
+}

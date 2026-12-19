@@ -20,7 +20,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 public final class BasicCatalogTest {
-    private static final int TECHNIQUE_COUNT = 7;
+    private static final int TECHNIQUE_COUNT = 11;
     private static final int VOLUME_COUNT = 5;
     private static final int BOOK_COUNT = 2;
     private static final String BASIC_BOOK = "meridian_basic_techniques:basic";
@@ -29,7 +29,9 @@ public final class BasicCatalogTest {
     private static final String REBORN_VOLUME = REBORN + "_volume";
     private static final String BODY_VOLUME = "meridian_basic_techniques:body_volume";
     private static final List<String> BODY_TECHNIQUES = List.of("meridian_basic_techniques:stone_lock_lift",
-            "meridian_basic_techniques:sand_palm");
+            "meridian_basic_techniques:sand_palm", "meridian_basic_techniques:water_bucket_hold",
+            "meridian_basic_techniques:frog_jump", "meridian_basic_techniques:step_up",
+            "meridian_basic_techniques:high_knee_breath");
     private static final int STEP_MUSCLES = 6;
     private static final double STEP_TOTAL_POWER = 800;
     private static final double EPSILON = 0.000001;

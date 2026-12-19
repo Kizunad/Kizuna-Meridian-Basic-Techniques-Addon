@@ -1,0 +1,174 @@
+{
+  "title": "technique.meridian_basic_techniques.frog_jump",
+  "camera": {
+    "yaw": 22,
+    "pitch": 12,
+    "zoom": 1.35,
+    "focus": [
+      2.2,
+      1.6,
+      1.5
+    ]
+  },
+  "blocks": [
+    {
+      "at": [
+        1,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        1,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        1,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    }
+  ],
+  "actors": [
+    {
+      "id": "hero",
+      "type": "player",
+      "at": [
+        2.5,
+        1,
+        1.5
+      ],
+      "yaw": -90
+    }
+  ],
+  "steps": [
+    {
+      "text": "demo.meridian_basic_techniques.frog_jump.ready",
+      "ticks": 30,
+      "actions": [
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "frog_jump",
+          "progress": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "text": "demo.meridian_basic_techniques.frog_jump.press",
+      "ticks": 78,
+      "actions": [
+        {
+          "do": "key",
+          "key": "$technique_key",
+          "label": "$technique_slot",
+          "press_at": 0.128
+        },
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "frog_jump",
+          "progress": [
+            0,
+            1.0
+          ],
+          "from": 0.128,
+          "to": 0.872
+        },
+        {
+          "do": "highlight",
+          "box": [
+            2,
+            1,
+            1,
+            2,
+            1,
+            1
+          ],
+          "tone": "note",
+          "label": "demo.meridian_basic_techniques.frog_jump.label.effect",
+          "from": 0.128
+        }
+      ],
+      "detail": "demo.meridian_basic_techniques.frog_jump.press.detail"
+    },
+    {
+      "text": "demo.meridian_basic_techniques.frog_jump.note",
+      "ticks": 40,
+      "actions": [
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "frog_jump_exit",
+          "progress": [
+            0,
+            1.0
+          ],
+          "to": 0.3
+        }
+      ],
+      "detail": "demo.meridian_basic_techniques.frog_jump.note.detail"
+    }
+  ]
+}
